@@ -123,9 +123,9 @@ async def _measure(request, call_next):
     try:
         response = await call_next(request)
     except Exception:
-        metrics.request("door", 500, started)
+        metrics.request("door", 500, started, request.url.path)
         raise
-    metrics.request("door", response.status_code, started)
+    metrics.request("door", response.status_code, started, request.url.path)
     return response
 
 
