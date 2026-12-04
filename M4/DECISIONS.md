@@ -6,6 +6,22 @@ D-036 to D-044 in [`../M3/DECISIONS.md`](../M3/DECISIONS.md). Newest first.
 
 ---
 
+## D-060 · 2026-12-03 · The dashboard counts MCP calls explicitly (the Viewer's Week 5 checklist)
+- **Why:** the Learning UI Viewer's Week 5 tab says "Create CloudWatch dashboard: track Lambda error rate, **MCP call
+  count** and p95 latency; one alarm for error rate > 5%". MCP calls were counted, but only inside the door's total
+  call volume, so the dashboard had no MCP line to point to.
+- **Decision:**
+  - the door's middleware emits **`McpCalls`** (EMF, namespace `ClaimSense`, `Service=door`) for every request to
+    `/mcp`, alongside `Requests`;
+  - the "Call volume" panel shows it as its own line, "MCP calls (/mcp)";
+  - the door's panels are labelled "door (Lambda)" to match the Viewer's wording;
+  - `M2/tests/test_metrics_mcp_calls.py` pins it.
+- **Proof:** door redeployed (smoke 5/5, including the agents' `/mcp` path). Five real claim runs produced **24 MCP
+  calls** in CloudWatch, and the panel shows them (`M4/evidence/dashboard-mcp-calls.png`).
+- **Owner:** Susan Wellington.
+
+---
+
 ## D-059 · 2026-11-24 · G9: a managed guardrail in front of the agents (when managed, when hand-rolled)
 - **Why:** the W17 Architect item asks for a managed policy layered in front of the agent, with a written
   managed-vs-hand-rolled rationale. The owner chose to add it after the final review (D-058).

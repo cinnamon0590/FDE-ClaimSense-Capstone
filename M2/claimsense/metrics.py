@@ -4,6 +4,7 @@ CloudWatch turns each `{"_aws": {...}, ...}` JSON line a Lambda (or App Runner s
 agent and no extra permission. Namespace `ClaimSense`, one dimension `Service` (door | orchestrator):
 
     Requests, ServerErrors, Refusals, LatencyMs         every HTTP request (error rate = ServerErrors / Requests)
+    McpCalls                                             every request to the door's MCP endpoint (/mcp)
     ClaimRuns, ClaimErrors, ClaimLatencyMs, CostUSD,     every claim the pipeline decides
     Fallbacks, GuardrailHolds
     EvalPassRate                                         the continuous-eval sample (M4/ops/continuous_eval.py)
@@ -21,7 +22,7 @@ import time
 NAMESPACE = "ClaimSense"
 UNITS = {"Requests": "Count", "ServerErrors": "Count", "Refusals": "Count", "LatencyMs": "Milliseconds",
          "ClaimRuns": "Count", "ClaimErrors": "Count", "ClaimLatencyMs": "Milliseconds", "CostUSD": "None",
-         "Fallbacks": "Count", "GuardrailHolds": "Count", "EvalPassRate": "Percent"}
+         "Fallbacks": "Count", "GuardrailHolds": "Count", "EvalPassRate": "Percent", "McpCalls": "Count"}
 
 
 def enabled():
@@ -67,9 +68,10 @@ def _put_async(service, values):
     threading.Thread(target=put, daemon=True).start()
 
 
-def request(service, status, started):
+def request(service, status, started, path=""):
+    extra = {"McpCalls": 1} if path.startswith("/mcp") else {}          # the Viewer's "MCP call count" (D-060)
     emit(service, Requests=1, ServerErrors=int(status >= 500), Refusals=int(status in (401, 403)),
-         LatencyMs=round((time.time() - started) * 1000, 1))
+         LatencyMs=round((time.time() - started) * 1000, 1), **extra)
 
 
 def claim_run(result):

@@ -69,8 +69,9 @@ the image push.
 
 ![ClaimSense-Operations dashboard](evidence/dashboard.png)
 
-- **Dashboard `ClaimSense-Operations`** (CloudWatch): call volume · error rate (5xx ÷ requests) · door and claim
-  latency p50/p95 · eval pass rate · cost per claim · refusals · fallbacks and holds.
+- **Dashboard `ClaimSense-Operations`** (CloudWatch): call volume, with **MCP calls** as their own line (D-060) ·
+  door (Lambda) error rate (5xx ÷ requests) · door and claim latency p50/p95 · eval pass rate · cost per claim ·
+  refusals · fallbacks and holds ([MCP calls on the dashboard](evidence/dashboard-mcp-calls.png)).
 - **SLOs (from M0):** eval pass ≥ 90% and zero adversarial failures (SC-1, SC-5) · claim p95 < 90 s (SC-2) · door
   error rate < 5% (the alarm).
 - **One alarm:** `ClaimSense-door-error-rate`, door 5xx > 5% in 2 of 3 minutes → SNS email.

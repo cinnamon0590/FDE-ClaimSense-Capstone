@@ -60,4 +60,4 @@ every file there was written by a command shown in its first lines.
 | Steering deck + notes | [`steering-deck.pdf`](steering-deck.pdf), [`steering-deck-notes.md`](steering-deck-notes.md) | the value story; speaker notes; backup plan |
 | Observation document | [`M4/OBSERVATIONS.md`](../OBSERVATIONS.md) | deployment, evaluation, observability, reliability, handover, observations |
 | `ADV-*` index | [`M4/evals/adversarial-index.md`](../evals/adversarial-index.md) | the 45 adversarial cases, each traced to the incident it guards against |
-| Decisions D-046..D-058 | [`M4/DECISIONS.md`](../DECISIONS.md) | |
+| Decisions D-046..D-060 | [`M4/DECISIONS.md`](../DECISIONS.md) | |
