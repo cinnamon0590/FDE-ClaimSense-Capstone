@@ -67,7 +67,7 @@ something is not yet proven, it says so.
 
 ## 3 · Observability
 - **One CloudWatch dashboard, `ClaimSense-Operations`:**
-  - call volume;
+  - call volume, with MCP calls counted on their own line (D-060);
   - error rate (5xx ÷ requests), with **both** the app's own count and the edge's (API Gateway);
   - door and claim latency p50/p95;
   - live eval pass rate;
