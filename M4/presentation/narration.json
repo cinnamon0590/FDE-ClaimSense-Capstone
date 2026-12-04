@@ -89,7 +89,7 @@
   {
    "id": "dashboard",
    "kind": "still",
-   "text": "Once it's running, operations watches one dashboard: call volume, error rate, p95 latency, live accuracy from a daily sample of test claims, and cost per claim. The service level objectives come straight from the success criteria agreed in week one: at least ninety percent of evaluation cases passing with zero adversarial failures, a first decision within ninety seconds at the ninety-fifth percentile, and server errors below five percent. That last one is the alarm: it pages on-call by email."
+   "text": "Once it's running, operations watches one dashboard: call volume and the MCP call count, the Lambda error rate, p95 latency, live accuracy from a daily sample of test claims, and cost per claim. The service level objectives come straight from the success criteria agreed in week one: at least ninety percent of evaluation cases passing with zero adversarial failures, a first decision within ninety seconds at the ninety-fifth percentile, and server errors below five percent. That last one is the alarm: it pages on-call by email."
   },
   {
    "id": "drill",
