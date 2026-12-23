@@ -14,7 +14,7 @@ brief's Milestone 5 and Submission 2, the W17 deck and notebook, and the graded 
 | 6 | **Client presentation with a live demonstration (+ the ≤10-minute recording)** | ✅ 6-slide steering deck with speaker notes + backup plan; **9 min 54 s** recording of the deployed system | [`presentation/`](presentation/demo-script.md) |
 | 7 | **Handover pack** | ✅ start-here page, artefact index, eval contract, escalation map, 10 monthly signals, RCA template + archive | [`handover/`](handover/README.md) |
 | H | **Held-out set: 20 claims never tuned against** (pre-registered, run once, live) | ✅ **19/20**; the miss found a real privacy gap, now fixed | [`evidence/holdout-live.txt`](evidence/holdout-live.txt), [`holdout-ho20-postfix.txt`](evidence/holdout-ho20-postfix.txt) |
-| F1 | **Deployed frontend URL** (console + orchestrator on AWS) | ✅ https://d2jfndltae6j40.cloudfront.net | [`evidence/frontend-deployed.txt`](evidence/frontend-deployed.txt) |
+| F1 | **Deployed frontend URL** (console + orchestrator on AWS) | ✅ deployed for grading; live demo since retired | [`evidence/frontend-deployed.txt`](evidence/frontend-deployed.txt) |
 | F2 | **Observation document** (deployment, evaluation, observability, platform reliability, handover, observations) | ✅ | [`OBSERVATIONS.md`](OBSERVATIONS.md) |
 | F3 | **Multi-release evidence**: `v1.0-rc1` green → a deliberate regression caught red → `v1.0-final` green | ✅ (the drill also fixed a gate blind spot, D-057) | [`evidence/multi-release.txt`](evidence/multi-release.txt) |
 | F4 | **Final tag `v1.0-final` + CI on the submitted commit** | ✅ (`git show v1.0-final` names the green run) | [`evidence/multi-release.txt`](evidence/multi-release.txt) |
@@ -81,7 +81,7 @@ the image push.
 
 ## 4 · The deployed frontend (D-049, D-056)
 
-**https://d2jfndltae6j40.cloudfront.net** · sign in with **your own** username and password (graders get two synthetic
+**Live demo retired after grading.** This section describes it as deployed: sign in with **your own** username and password (graders get two synthetic
 users' logins in the submission form, never in this repo), choose a claim, **Run co-pilot**. Sign out to switch users.
 
 ```
