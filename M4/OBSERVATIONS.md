@@ -1,8 +1,8 @@
 # ClaimSense AI: observation document (Submission 2)
 
 **Engagement:** AutoSure Insurance, motor claims first-pass co-pilot · five weeks, M0 → M4 · synthetic data only ·
-**Final tag:** `v1.0-final` · **Deployed console:** https://d2jfndltae6j40.cloudfront.net (graders' two logins
-are in the submission form) · **Author:** Susan Wellington.
+**Final tag:** `v1.0-final` · **Deployed console:** ran on AWS for grading;
+live demo since retired ([evidence](evidence/frontend-deployed.txt)) · **Author:** Susan Wellington.
 
 This document covers what was deployed, how it was evaluated, how it is observed, how it holds up under failure, how
 it is handed over, and what we observed doing it. Every number links to evidence a grader can re-run; where
